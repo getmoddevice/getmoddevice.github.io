@@ -37,11 +37,44 @@ footer{background:#0b1630;color:#c5d2e8;padding:44px 0 18px}.footer-grid{display
 
 /* Developer credit */
 .developer-credit{padding:54px 0 72px;background:linear-gradient(180deg,#f8faff,#eef4ff)}.developer-card{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:28px;max-width:900px;margin:auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}.developer-brand{width:132px;height:132px;object-fit:contain;border-radius:22px;background:#f4f7fc;padding:12px}.developer-photo{width:132px;height:132px;object-fit:cover;object-position:center 25%;border-radius:50%;border:5px solid #eaf1ff;box-shadow:0 10px 25px #1d4ed81c}.developer-copy .eyebrow{display:block;margin-bottom:5px}.developer-copy h2{margin:0 0 4px;font-size:clamp(1.45rem,3vw,2rem)}.developer-copy p{margin:0;color:var(--muted)}.developer-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.developer-links a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:#1d4ed8;font-weight:700;font-size:.88rem}.developer-links a:hover{background:#eff6ff}.developer-note{font-size:.78rem!important;margin-top:10px!important}@media(max-width:700px){.developer-card{grid-template-columns:1fr;text-align:center;justify-items:center;padding:24px}.developer-copy{order:2}.developer-photo{order:1}.developer-brand{display:none}.developer-links{justify-content:center}}
+
+/* Pixel-morph theme switch */
+.theme-switch{--bg-track:#0b0e14;--glow:rgba(77,148,255,.48);--thumb-bg:rgba(24,29,40,.78);--thumb-border:rgba(255,255,255,.18);--thumb-x:0px;position:relative;flex:0 0 auto;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:999px}
+.theme-switch.is-light{--bg-track:#f3f4f6;--glow:rgba(255,168,38,.55);--thumb-bg:rgba(255,255,255,.88);--thumb-border:rgba(255,255,255,.95);--thumb-x:48px}
+.theme-switch:focus-visible{outline:3px solid #60a5fa;outline-offset:4px}
+.switch-track{display:flex;align-items:center;width:104px;height:52px;padding:4px;border-radius:999px;background:var(--bg-track);box-shadow:inset 0 2px 7px #0007,0 0 18px var(--glow);transition:background 450ms ease,box-shadow 450ms ease}
+.switch-thumb{width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:15px;background:var(--thumb-bg);border:1px solid var(--thumb-border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform:translateX(var(--thumb-x));transition:transform 550ms cubic-bezier(.22,1.28,.36,1),background 450ms ease,border-color 450ms ease}
+#morphCanvas{display:block;width:34px;height:34px;image-rendering:pixelated}
+html[data-theme=dark]{color-scheme:dark;--ink:#e8eefb;--muted:#a9b7cf;--paper:#070b14;--line:#26334b;--navy:#0b1427;--shadow:0 16px 45px rgba(0,0,0,.28)}
+html[data-theme=dark] body{background:var(--paper);color:var(--ink)}
+html[data-theme=dark] header{background:rgba(8,13,24,.92);border-color:var(--line)}
+html[data-theme=dark] .brand small,html[data-theme=dark] .navlinks{color:#a9b7cf}
+html[data-theme=dark] .navlinks a:hover,html[data-theme=dark] .navlinks a.active{color:#93c5fd}
+html[data-theme=dark] .btn:not(.blue):not(.dark){background:#111d32;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .menu{background:#111d32;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .stat,html[data-theme=dark] .card,html[data-theme=dark] .ecosystem-box,html[data-theme=dark] .service-chip,html[data-theme=dark] .faq-item,html[data-theme=dark] .faq-question,html[data-theme=dark] .contact-form{background:#101a2d;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .products,html[data-theme=dark] .faq{background:#0b1220}
+html[data-theme=dark] .catalog{background:#0e1728}
+html[data-theme=dark] .ecosystem-title,html[data-theme=dark] .stat p,html[data-theme=dark] .card p,html[data-theme=dark] .product-detail p,html[data-theme=dark] .project-card p,html[data-theme=dark] .faq-answer,html[data-theme=dark] .contact-form .note{color:var(--muted)}
+html[data-theme=dark] .marquee span,html[data-theme=dark] .iconbox,html[data-theme=dark] .project-icon,html[data-theme=dark] .product-tab,html[data-theme=dark] .filter,html[data-theme=dark] .search,html[data-theme=dark] .form-row input,html[data-theme=dark] .form-row select,html[data-theme=dark] textarea,html[data-theme=dark] .faq-question{background:#0b1426;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .product-detail{background:linear-gradient(120deg,#13213a,#101a2d);border-color:var(--line)}
+html[data-theme=dark] .project-tags span{background:#1b2940;color:#c4d2e8}
+html[data-theme=dark] .faq-question{color:var(--ink)}
+html[data-theme=dark] .developer-credit{background:linear-gradient(180deg,#0b1220,#101b30)}
+html[data-theme=dark] .developer-card{background:#101a2d;border-color:var(--line)}
+html[data-theme=dark] .developer-copy p{color:var(--muted)}
+html[data-theme=dark] .developer-links a{border-color:var(--line);color:#93c5fd}
+html[data-theme=dark] .developer-links a:hover{background:#1b2940}
+html[data-theme=dark] .developer-brand{background:#fff}
+html[data-theme=dark] .empty{color:var(--muted)}
+@media(max-width:700px){.navcta{gap:8px}.switch-track{width:88px;height:46px}.switch-thumb{width:38px;height:38px;border-radius:13px}.theme-switch.is-light{--thumb-x:38px}#morphCanvas{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.switch-track,.switch-thumb{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>GETMODDEVICE · Android, AI ও ডিজিটাল প্রোডাক্ট স্টুডিও</span><span>প্রজেক্ট নিয়ে কথা বলুন: <a href="mailto:getmoddeviceofficial@gmail.com">ইমেইল করুন ↗</a></span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#home" aria-label="GETMODDEVICE হোম">GET<b>MOD</b>DEVICE<small>BUILD USEFUL TECHNOLOGY</small></a><nav class="navlinks" id="navLinks" aria-label="প্রধান নেভিগেশন"><a href="#home" class="active">হোম</a><a href="#solutions">সল্যুশন</a><a href="#projects">প্রজেক্ট</a><a href="#workflow">ওয়ার্কফ্লো</a><a href="#about">আমাদের সম্পর্কে</a></nav><div class="navcta"><a class="btn dark" href="#contact">যোগাযোগ করুন ↗</a><button class="menu" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false">☰</button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home" aria-label="GETMODDEVICE হোম">GET<b>MOD</b>DEVICE<small>BUILD USEFUL TECHNOLOGY</small></a><nav class="navlinks" id="navLinks" aria-label="প্রধান নেভিগেশন"><a href="#home" class="active">হোম</a><a href="#solutions">সল্যুশন</a><a href="#projects">প্রজেক্ট</a><a href="#workflow">ওয়ার্কফ্লো</a><a href="#about">আমাদের সম্পর্কে</a></nav><div class="navcta"><button class="theme-switch" id="themeSwitch" type="button" aria-label="থিম পরিবর্তন করুন" aria-pressed="false" title="Dark / Light theme"><span class="switch-track"><span class="switch-thumb"><canvas id="morphCanvas" width="128" height="128" aria-hidden="true"></canvas></span></span></button><a class="btn dark" href="#contact">যোগাযোগ করুন ↗</a><button class="menu" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false">☰</button></div></div></header>
 <main id="home">
 <section class="hero"><div class="wrap"><div class="hero-panel"><span class="kicker"><i class="pulse"></i> Independent Android & AI Studio</span><h1>আপনার কাজকে করুন<br>আরও সহজ, দ্রুত ও স্মার্ট<br><span style="color:#dbeafe">GETMODDEVICE-এর সাথে</span></h1><p>Android অ্যাপ, AI-ভিত্তিক অভিজ্ঞতা এবং কার্যকর ডিজিটাল টুল—বাস্তব প্রয়োজনকে সামনে রেখে তৈরি করি ব্যবহারযোগ্য প্রযুক্তি।</p><form class="subscribe" id="subscribeForm"><input type="email" id="subscribeEmail" required placeholder="আপনার ইমেইল ঠিকানা" aria-label="ইমেইল ঠিকানা"><button type="submit">যোগাযোগ শুরু করুন ↗</button></form><div class="fine">কোনো ভুয়া সাবস্ক্রিপশন নয় · সরাসরি GETMODDEVICE-এর সাথে যোগাযোগ</div><div class="hero-shortcuts"><a href="#projects">Android প্রজেক্ট</a><a href="#solutions">ডিজিটাল সল্যুশন</a><a href="#workflow">ডেভেলপমেন্ট ওয়ার্কফ্লো</a></div></div>
 <div class="stats"><article class="stat"><span class="symbol">▣</span><h3>Android Development</h3><p>Kotlin, native app architecture এবং ব্যবহারবান্ধব মোবাইল অভিজ্ঞতা।</p><span class="mini-tag" style="background:#eff6ff;color:#1d4ed8">Native-first</span></article><article class="stat featured"><span class="symbol">✦</span><h3>AI & Smart Solutions</h3><p>AI-সহায়ক ধারণা, ভাষাভিত্তিক টুল ও কার্যকর অটোমেশন অভিজ্ঞতা।</p><span class="mini-tag">Practical innovation</span></article><article class="stat"><span class="symbol">⌘</span><h3>Web & Developer Tools</h3><p>হালকা ওয়েব অভিজ্ঞতা, প্রোডাক্টিভিটি টুল ও ডেভেলপার রিসোর্স।</p><span class="mini-tag" style="background:#eff6ff;color:#1d4ed8">Useful by design</span></article></div></div></section>
@@ -71,7 +104,76 @@ footer{background:#0b1630;color:#c5d2e8;padding:44px 0 18px}.footer-grid{display
 <button class="help-launch" id="helpLaunch" aria-label="দ্রুত যোগাযোগের তথ্য" aria-expanded="false">?</button><aside class="help-panel" id="helpPanel" aria-label="দ্রুত সহায়তা"><div class="help-head"><strong>GETMODDEVICE সহায়তা</strong><button id="helpClose" aria-label="বন্ধ করুন">×</button></div><div class="help-body"><p>আপনার প্রয়োজন অনুযায়ী যোগাযোগের মাধ্যম বেছে নিন।</p><a href="mailto:getmoddeviceofficial@gmail.com">ইমেইল পাঠান ↗</a><a href="https://github.com/getmoddevice" target="_blank" rel="noopener noreferrer">GitHub প্রজেক্ট দেখুন ↗</a><a href="https://t.me/techjubair" target="_blank" rel="noopener noreferrer">Telegram-এ যোগাযোগ ↗</a></div></aside>
 <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="modal"><div class="modal-head"><h2 id="privacyTitle">প্রাইভেসি ও সাইট তথ্য</h2><button id="privacyClose" aria-label="বন্ধ করুন">×</button></div><p>এই ওয়েবসাইটটি GitHub Pages-এ হোস্ট করা একটি static portfolio। এখানে কোনো account sign-in, payment, subscription বা server-side contact database নেই। যোগাযোগ ফর্মটি আপনার ডিভাইসের email application খুলে একটি message draft তৈরি করে। বহিরাগত GitHub, Telegram, YouTube ও Google Fonts ব্যবহারের ক্ষেত্রে সংশ্লিষ্ট সেবার নিজস্ব নীতি প্রযোজ্য।</p><button class="btn blue" id="privacyDone">বুঝেছি</button></div></div>
 <script>
-const $=s=>document.querySelector(s);const $$=s=>Array.from(document.querySelectorAll(s));
+
+/* Accessible pixel-morph dark/light theme */
+(()=>{
+ const btn=document.getElementById("themeSwitch");
+ const canvas=document.getElementById("morphCanvas");
+ if(!btn||!canvas)return;
+ const ctx=canvas.getContext("2d");
+ if(!ctx)return;
+ const GRID=16,CELL=canvas.width/GRID;
+ const makePoints=mode=>{
+  const pts=[];
+  for(let y=0;y<GRID;y++)for(let x=0;x<GRID;x++){
+   const dx=x-7.5,dy=y-7.5;
+   const active=mode==="dark"
+    ?((dx*dx+dy*dy<26&&(dx+2.2)*(dx+2.2)+dy*dy>18)||(x>10&&y<5&&(x+y)%2===0))
+    :(Math.abs(dx)<2.2&&Math.abs(dy)<2.2)||((Math.abs(dx)===5||Math.abs(dy)===5)&&(x+y)%2===0);
+   if(active)pts.push({x:x*CELL+CELL/2,y:y*CELL+CELL/2});
+  }
+  return pts;
+ };
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let mode="dark",points=makePoints(mode),animId=0;
+ try{const saved=localStorage.getItem("getmoddevice-theme");if(saved==="light"||saved==="dark")mode=saved}catch(_){}
+ points=makePoints(mode);
+ const draw=(list,color)=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle=color;
+  const size=CELL*.86;
+  list.forEach(p=>ctx.fillRect(Math.round(p.x-size/2),Math.round(p.y-size/2),Math.round(size),Math.round(size)));
+ };
+ const apply=()=>{
+  const light=mode==="light";
+  document.documentElement.dataset.theme=mode;
+  btn.classList.toggle("is-light",light);
+  btn.setAttribute("aria-pressed",String(light));
+  btn.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");
+  btn.title=light?"Switch to dark theme":"Switch to light theme";
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=light?"#eef2f6":"#07090e";
+ };
+ const morph=target=>{
+  if(animId)cancelAnimationFrame(animId);
+  const next=makePoints(target);
+  if(reduced){points=next;draw(points,target==="light"?"#3b2506":"#eef6ff");return}
+  const max=Math.max(points.length,next.length),start=[],end=[];
+  for(let i=0;i<max;i++){
+   const a=points[i%points.length],b=next[i%next.length];start.push({...a});
+   const angle=(i*2.39996)%(Math.PI*2),spread=18+(i%5)*6;
+   end.push({x:b.x,y:b.y,sx:(a.x+b.x)/2+Math.cos(angle)*spread,sy:(a.y+b.y)/2+Math.sin(angle)*spread});
+  }
+  const startTime=performance.now(),duration=650;
+  const frame=now=>{
+   const t=Math.min(1,(now-startTime)/duration);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle=target==="light"?"#3b2506":"#eef6ff";
+   for(let i=0;i<max;i++){
+    const a=start[i],b=end[i];let x,y;
+    if(t<.5){const k=t*2,e=1-Math.pow(1-k,2);x=a.x+(b.sx-a.x)*e;y=a.y+(b.sy-a.y)*e}
+    else{const k=(t-.5)*2,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;x=b.sx+(b.x-b.sx)*e;y=b.sy+(b.y-b.sy)*e}
+    const size=t>.15&&t<.85?4:CELL*.86;
+    ctx.fillRect(Math.round(x-size/2),Math.round(y-size/2),Math.round(size),Math.round(size));
+   }
+   if(t<1)animId=requestAnimationFrame(frame);else{points=next;animId=0}
+  };
+  animId=requestAnimationFrame(frame);
+ };
+ apply();draw(points,mode==="light"?"#3b2506":"#eef6ff");
+ btn.addEventListener("click",()=>{
+  mode=mode==="dark"?"light":"dark";apply();morph(mode);
+  try{localStorage.setItem("getmoddevice-theme",mode)}catch(_){}
+ });
+})();
+
+const $=s=>document.querySelector(s);const $=s=>Array.from(document.querySelectorAll(s));
 $("#year").textContent=new Date().getFullYear();
 const nav=$("#navLinks"),menu=$("#menuBtn");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"মেনু বন্ধ করুন":"মেনু খুলুন");menu.textContent=open?"×":"☰"});
