@@ -12,7 +12,15 @@ function json(data, status = 200, headers = {}) {
   });
 }
 function redirect(url, headers = {}) {
-  return new Response(null, { status: 302, headers: { location: url, "cache-control": "no-store", ...headers } });
+  const responseHeaders = new Headers({ location: url, "cache-control": "no-store" });
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === "set-cookie" && Array.isArray(value)) {
+      for (const item of value) responseHeaders.append("set-cookie", item);
+    } else {
+      responseHeaders.set(key, value);
+    }
+  }
+  return new Response(null, { status: 302, headers: responseHeaders });
 }
 function cookie(request, name) {
   const raw = request.headers.get("cookie") || "";
@@ -121,6 +129,9 @@ async function oauth(request, env, url) {
     return redirect("/admin/", { "set-cookie": [setCookie(COOKIE_SESSION, session, SESSION_TTL), clearCookie(COOKIE_STATE)] });
   }
   if (url.pathname === "/auth/logout" && request.method === "POST") {
+    const admin = await currentAdmin(request, env);
+    if (!admin) return json({ error: "Authentication required" }, 401);
+    if (!validOrigin(request) || request.headers.get("x-csrf-token") !== admin.csrf) return json({ error: "Invalid CSRF token" }, 403);
     return json({ ok: true }, 200, { "set-cookie": clearCookie(COOKIE_SESSION) });
   }
   return json({ error: "Not found" }, 404);
@@ -156,7 +167,7 @@ async function api(request, env, url, admin) {
   const match = url.pathname.match(/^\/api\/content\/([0-9a-f-]{36})$/i);
   if (match && request.method === "PUT") {
     const body = await request.json().catch(() => null);
-    if (!body || typeof body.title !== "string" || typeof body.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug)) return json({ error: "Invalid record" }, 400);
+    if (!body || typeof body.title !== "string" || typeof body.slug !== "string" || body.title.length > 180 || body.slug.length > 180 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug)) return json({ error: "Invalid record" }, 400);
     const status = ["draft", "published", "archived"].includes(body.status) ? body.status : "draft";
     const data = body.data && typeof body.data === "object" && !Array.isArray(body.data) ? body.data : {};
     const result = await env.DB.prepare("UPDATE content_records SET slug = ?, title = ?, data_json = ?, status = ?, sort_order = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
