@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "getmoddevice-admin",
   "main": "workers/admin-api/src/index.js",
-  "compatibility_date": "2026-12-23",
+  "compatibility_date": "2026-12-22",
   "assets": {
     "directory": "./admin",
     "binding": "ASSETS",
