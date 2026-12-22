@@ -173,7 +173,7 @@ html[data-theme=dark] .empty{color:var(--muted)}
  });
 })();
 
-const $=s=>document.querySelector(s);const $=s=>Array.from(document.querySelectorAll(s));
+const $=s=>document.querySelector(s);const $$=s=>Array.from(document.querySelectorAll(s));
 $("#year").textContent=new Date().getFullYear();
 const nav=$("#navLinks"),menu=$("#menuBtn");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"মেনু বন্ধ করুন":"মেনু খুলুন");menu.textContent=open?"×":"☰"});
