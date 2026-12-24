@@ -71,11 +71,11 @@ html[data-theme=dark] .empty{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.switch-track,.switch-thumb{transition:none!important}}
 
  .product-notice{display:inline-block;color:var(--muted);font-size:.86rem;font-weight:700}.project-unavailable{color:var(--muted)!important;cursor:default} 
-</style>
+ .site-language{display:inline-flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06)}.site-language button{border:0;border-radius:999px;padding:7px 10px;background:transparent;color:inherit;font:600 .78rem inherit;cursor:pointer}.site-language button.active{background:#2563eb;color:#fff}.site-language button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}@media(max-width:560px){.site-language button{padding:6px 8px}}</style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>GETMODDEVICE · Android, AI ও ডিজিটাল প্রোডাক্ট স্টুডিও</span><span>প্রজেক্ট নিয়ে কথা বলুন: <a href="mailto:getmoddeviceofficial@gmail.com">ইমেইল করুন ↗</a></span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#home" aria-label="GETMODDEVICE হোম">GET<b>MOD</b>DEVICE<small>BUILD USEFUL TECHNOLOGY</small></a><nav class="navlinks" id="navLinks" aria-label="প্রধান নেভিগেশন"><a href="#home" class="active">হোম</a><a href="#solutions">সল্যুশন</a><a href="#projects">প্রজেক্ট</a><a href="#workflow">ওয়ার্কফ্লো</a><a href="#about">আমাদের সম্পর্কে</a></nav><div class="navcta"><button class="theme-switch" id="themeSwitch" type="button" aria-label="থিম পরিবর্তন করুন" aria-pressed="false" title="Dark / Light theme"><span class="switch-track"><span class="switch-thumb"><canvas id="morphCanvas" width="128" height="128" aria-hidden="true"></canvas></span></span></button><a class="btn dark" href="#contact">যোগাযোগ করুন ↗</a><button class="menu" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false">☰</button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home" aria-label="GETMODDEVICE হোম">GET<b>MOD</b>DEVICE<small>BUILD USEFUL TECHNOLOGY</small></a><nav class="navlinks" id="navLinks" aria-label="প্রধান নেভিগেশন"><a href="#home" class="active">হোম</a><a href="#solutions">সল্যুশন</a><a href="#projects">প্রজেক্ট</a><a href="#workflow">ওয়ার্কফ্লো</a><a href="#about">আমাদের সম্পর্কে</a></nav><div class="navcta"><div class="site-language" role="group" aria-label="Language"><button type="button" data-site-lang="bn" aria-pressed="true">বাংলা</button><button type="button" data-site-lang="en" aria-pressed="false">English</button></div><button class="theme-switch" id="themeSwitch" type="button" aria-label="থিম পরিবর্তন করুন" aria-pressed="false" title="Dark / Light theme"><span class="switch-track"><span class="switch-thumb"><canvas id="morphCanvas" width="128" height="128" aria-hidden="true"></canvas></span></span></button><a class="btn dark" href="#contact">যোগাযোগ করুন ↗</a><button class="menu" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false">☰</button></div></div></header>
 <main id="home">
 <section class="hero"><div class="wrap"><div class="hero-panel"><span class="kicker"><i class="pulse"></i> Independent Android & AI Studio</span><h1>আপনার কাজকে করুন<br>আরও সহজ, দ্রুত ও স্মার্ট<br><span style="color:#dbeafe">GETMODDEVICE-এর সাথে</span></h1><p>Android অ্যাপ, AI-ভিত্তিক অভিজ্ঞতা এবং কার্যকর ডিজিটাল টুল—বাস্তব প্রয়োজনকে সামনে রেখে তৈরি করি ব্যবহারযোগ্য প্রযুক্তি।</p><form class="subscribe" id="subscribeForm"><input type="email" id="subscribeEmail" required placeholder="আপনার ইমেইল ঠিকানা" aria-label="ইমেইল ঠিকানা"><button type="submit">যোগাযোগ শুরু করুন ↗</button></form><div class="fine">কোনো ভুয়া সাবস্ক্রিপশন নয় · সরাসরি GETMODDEVICE-এর সাথে যোগাযোগ</div><div class="hero-shortcuts"><a href="#projects">Android প্রজেক্ট</a><a href="#solutions">ডিজিটাল সল্যুশন</a><a href="#workflow">ডেভেলপমেন্ট ওয়ার্কফ্লো</a></div></div>
 <div class="stats"><article class="stat"><span class="symbol">▣</span><h3>Android Development</h3><p>Kotlin, native app architecture এবং ব্যবহারবান্ধব মোবাইল অভিজ্ঞতা।</p><span class="mini-tag" style="background:#eff6ff;color:#1d4ed8">Native-first</span></article><article class="stat featured"><span class="symbol" aria-hidden="true">▤</span><h3>AI & Smart Solutions</h3><p>AI-সহায়ক ধারণা, ভাষাভিত্তিক টুল ও কার্যকর অটোমেশন অভিজ্ঞতা।</p><span class="mini-tag">Practical innovation</span></article><article class="stat"><span class="symbol">⌘</span><h3>Web & Developer Tools</h3><p>হালকা ওয়েব অভিজ্ঞতা, প্রোডাক্টিভিটি টুল ও ডেভেলপার রিসোর্স।</p><span class="mini-tag" style="background:#eff6ff;color:#1d4ed8">Useful by design</span></article></div></div></section>
@@ -200,5 +200,106 @@ $("#subscribeForm").addEventListener("submit",e=>{e.preventDefault();composeMail
 const panel=$("#helpPanel"),launch=$("#helpLaunch");function help(open){panel.classList.toggle("open",open);launch.setAttribute("aria-expanded",String(open))}launch.addEventListener("click",()=>help(!panel.classList.contains("open")));$("#helpClose").addEventListener("click",()=>help(false));
 const modal=$("#privacyModal");function modalOpen(){modal.classList.add("open");$("#privacyClose").focus()}function modalClose(){modal.classList.remove("open");$("#privacyOpen").focus()}$("#privacyOpen").addEventListener("click",e=>{e.preventDefault();modalOpen()});$("#privacyClose").addEventListener("click",modalClose);$("#privacyDone").addEventListener("click",modalClose);modal.addEventListener("click",e=>{if(e.target===modal)modalClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(modal.classList.contains("open"))modalClose();if(panel.classList.contains("open"))help(false)}});
 </script>
-</body>
+<script>
+(function(){
+ const translations={
+ "GETMODDEVICE — Android, AI ও ডিজিটাল সল্যুশন":"GETMODDEVICE — Android, AI and Digital Solutions",
+ "GETMODDEVICE · Android, AI ও ডিজিটাল প্রোডাক্ট স্টুডিও":"GETMODDEVICE · Android, AI and Digital Product Studio",
+ "প্রজেক্ট নিয়ে কথা বলুন:":"Let's discuss your project:",
+ "ইমেইল করুন ↗":"Email us ↗","হোম":"Home","সল্যুশন":"Solutions","প্রজেক্ট":"Projects","ওয়ার্কফ্লো":"Workflow","আমাদের সম্পর্কে":"About","যোগাযোগ করুন ↗":"Contact ↗",
+ "আপনার কাজকে করুন":"Make your work","আরও সহজ, দ্রুত ও স্মার্ট":"simpler, faster and smarter","GETMODDEVICE-এর সাথে":"with GETMODDEVICE",
+ "Android অ্যাপ, AI-ভিত্তিক অভিজ্ঞতা এবং কার্যকর ডিজিটাল টুল—বাস্তব প্রয়োজনকে সামনে রেখে তৈরি করি ব্যবহারযোগ্য প্রযুক্তি।":"We build practical Android apps, AI-powered experiences and useful digital tools around real-world needs.",
+ "যোগাযোগ শুরু করুন ↗":"Start a conversation ↗","কোনো ভুয়া সাবস্ক্রিপশন নয় · সরাসরি GETMODDEVICE-এর সাথে যোগাযোগ":"No subscription required · Contact GETMODDEVICE directly",
+ "Android প্রজেক্ট":"Android Projects","ডিজিটাল সল্যুশন":"Digital Solutions","ডেভেলপমেন্ট ওয়ার্কফ্লো":"Development Process",
+ "Kotlin, native app architecture এবং ব্যবহারবান্ধব মোবাইল অভিজ্ঞতা।":"Kotlin, native app architecture and user-friendly mobile experiences.",
+ "AI-সহায়ক ধারণা, ভাষাভিত্তিক টুল ও কার্যকর অটোমেশন অভিজ্ঞতা।":"AI-assisted tools, language solutions and practical automation.",
+ "হালকা ওয়েব অভিজ্ঞতা, প্রোডাক্টিভিটি টুল ও ডেভেলপার রিসোর্স।":"Lightweight web experiences, productivity tools and developer resources.",
+ "GETMODDEVICE ইকোসিস্টেমে কাজের ক্ষেত্র":"What We Work On","প্রযুক্তির সহজ ও কার্যকর সমাধান":"Practical Technology Solutions",
+ "আপনার প্রয়োজন অনুযায়ী সঠিক কাজের ক্ষেত্র বেছে নিন। প্রতিটি কার্ডে সংশ্লিষ্ট সক্ষমতা ও প্রজেক্টের পরিচিতি দেওয়া হয়েছে।":"Choose the area that fits your needs. Each card outlines relevant capabilities and projects.",
+ "Kotlin-ভিত্তিক Android অ্যাপ, MVVM architecture, performance এবং ব্যবহারকারীর অভিজ্ঞতার প্রতি গুরুত্ব।":"Kotlin-based Android apps built with MVVM architecture, performance and user experience in mind.",
+ "Android প্রজেক্ট দেখুন ↗":"Explore Android Projects ↗","বাংলা ও বহুভাষিক অভিজ্ঞতা, অনুবাদ এবং সহায়ক AI-ভিত্তিক সফটওয়্যার ধারণা।":"Bangla and multilingual experiences, translation tools and AI-assisted software.",
+ "সংশ্লিষ্ট কাজ দেখুন ↗":"View Related Work ↗","ডেভেলপারদের জন্য utility, responsive web interface এবং lightweight digital workflow।":"Developer utilities, responsive web interfaces and lightweight digital workflows.",
+ "আলোচনা করুন ↗":"Discuss a Project ↗","প্রোডাক্ট ও প্রজেক্ট পরিচিতি":"Featured Work","নির্বাচিত কাজের সংক্ষিপ্ত বিবরণ। বিস্তারিত জানতে সংশ্লিষ্ট রিপোজিটরি দেখুন।":"A brief overview of selected work. Visit the relevant repository for details.",
+ "Android-ভিত্তিক ভিডিও প্লেয়ার। প্রকাশ্য APK ডাউনলোড লিংক প্রস্তুত হলে এখানে দেওয়া হবে।":"An Android video player. A public APK link will be added when it is ready.",
+ "ডাউনলোড লিংক প্রস্তুত নয় · উন্নয়নাধীন":"Download not available · In development","সব প্রজেক্ট":"All Projects",
+ "বিজনেস অটোমেশন ও প্রোডাক্টিভিটি":"Business Automation & Productivity","প্রয়োজনীয় সফটওয়্যার তৈরি, উন্নত workflow এবং ব্যবহারিক ডিজিটাল অভিজ্ঞতা—এই ক্ষেত্রগুলোতে কাজ করি।":"We build useful software, improve workflows and create practical digital experiences.",
+ "Android অ্যাপ":"Android Apps","AI-সহায়ক টুল":"AI-assisted Tools","ওয়েব অভিজ্ঞতা":"Web Experiences","ডেভেলপার ইউটিলিটি":"Developer Utilities","প্রজেক্টগুলো দেখুন ↗":"View Projects ↗","সরাসরি ইমেইল করুন":"Email Directly",
+ "ধাপে ধাপে, পরিষ্কার ডেভেলপমেন্ট":"A Clear, Step-by-Step Process","একটি ধারণাকে ব্যবহারযোগ্য সফটওয়্যারে রূপ দিতে আমরা কাজকে কয়েকটি পরিষ্কার ধাপে ভাগ করি।":"We break the work into clear steps to turn an idea into useful software.",
+ "সমস্যা বোঝা":"Understand the Problem","ব্যবহারকারীর প্রয়োজন, লক্ষ্য এবং সীমাবদ্ধতা পরিষ্কারভাবে নির্ধারণ।":"Define user needs, goals and constraints.","পরিকল্পনা ও নির্মাণ":"Plan and Build",
+ "উপযুক্ত architecture, সহজ interface এবং প্রয়োজনীয় feature নিয়ে বাস্তবায়ন।":"Build with suitable architecture, a clear interface and the required features.",
+ "পরীক্ষা ও উন্নয়ন":"Test and Improve","সম্ভাব্য সমস্যা যাচাই, কার্যকারিতা পরীক্ষা এবং ধাপে ধাপে মানোন্নয়ন।":"Check for issues, test functionality and improve quality step by step.",
+ "স্বচ্ছতা · ব্যবহারযোগ্যতা · নির্ভরযোগ্যতা":"Clarity · Usability · Reliability","আমাদের নির্বাচিত প্রজেক্ট":"Selected Projects",
+ "নাম লিখে খুঁজুন অথবা ক্যাটাগরি বেছে নিন। প্রজেক্টের অবস্থা ও লিংক যথাসম্ভব স্পষ্টভাবে দেওয়া হয়েছে।":"Search by name or choose a category. Project status and available links are shown clearly.",
+ "সব":"All","Kotlin ও Android Native প্রযুক্তিতে তৈরি ভিডিও প্লেয়ার প্রজেক্ট।":"A video player project built with Kotlin and native Android technologies.",
+ "২৬টির বেশি native tool-সহ offline-first Android developer super-app।":"An offline-first Android developer super-app with more than 26 native tools.",
+ "PWA support-সহ Gemini-powered AI chat web application।":"A Gemini-powered chat web app with PWA support.",
+ "Puter.js-ভিত্তিক AI chat application project।":"An AI chat application built with Puter.js.",
+ "ভিডিও ও AI কনটেন্ট তৈরির জন্য PWA এবং Native Android studio।":"A PWA and native Android studio for video and digital content creation.",
+ "ব্যক্তিগত রিপোজিটরি · উন্নয়নাধীন":"Private repository · In development",
+ "Web ও Android-এর জন্য BYOK-ভিত্তিক voice cloning studio project।":"A BYOK-based voice cloning studio for web and Android.",
+ "বাংলা-কেন্দ্রিক AI chatbot; voice ও image analysis অভিজ্ঞতা নিয়ে কাজ চলছে।":"A Bangla-focused chatbot with voice and image analysis features in development.",
+ "Android-এর জন্য Dynamic Island-ধাঁচের interactive interface project।":"An interactive Dynamic Island-style interface for Android.",
+ "Offline ML Kit, floating translator, clipboard manager ও OCR-সহ Android translation utility।":"An Android translation utility with offline ML Kit, floating translation, clipboard tools and OCR.",
+ "OmniTranslate ecosystem-এর web-based translation project।":"A web-based translation project in the OmniTranslate ecosystem.",
+ "Free AI models ব্যবহার করে full-stack web ও mobile app তৈরির AI builder fork।":"A developer platform for building full-stack web and mobile apps using free AI models.",
+ "GETMODDEVICE portfolio, app store ও social hub-এর website project।":"The GETMODDEVICE portfolio, app store and social hub website.",
+ "কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।":"No projects found. Try another search term.",
+ "সাধারণ কিছু প্রশ্ন":"Frequently Asked Questions","GETMODDEVICE, আমাদের কাজ এবং যোগাযোগ সম্পর্কে সংক্ষিপ্ত উত্তর।":"Quick answers about GETMODDEVICE, our work and how to reach us.",
+ "GETMODDEVICE কী ধরনের কাজ করে?":"What does GETMODDEVICE do?","GETMODDEVICE Android অ্যাপ, AI-সহায়ক সফটওয়্যার, ভাষাভিত্তিক utility এবং ওয়েব/ডেভেলপার টুল নিয়ে কাজ করে।":"GETMODDEVICE builds Android apps, AI-assisted software, language utilities and web/developer tools.",
+ "প্রজেক্টের সোর্স কোড কোথায় পাব?":"Where can I find the project source code?",
+ "প্রকাশিত সোর্স কোড ও প্রজেক্টের আপডেট GitHub-এর GETMODDEVICE organization-এ পাওয়া যাবে। প্রতিটি প্রজেক্ট কার্ডে সরাসরি লিংক রয়েছে।":"Published source code and project updates are available in the GETMODDEVICE GitHub organization. Each project card includes a direct link.",
+ "নতুন প্রজেক্ট বা সহযোগিতা নিয়ে কথা বলা যাবে?":"Can I discuss a new project or collaboration?",
+ "অবশ্যই। আপনার প্রয়োজন ও প্রজেক্টের সংক্ষিপ্ত বিবরণ ইমেইলে পাঠাতে পারেন।":"Of course. Email a short description of your needs and project.",
+ "ওয়েবসাইটের ফর্ম কি তথ্য সংরক্ষণ করে?":"Does the website form store information?",
+ "না। এই static website কোনো backend-এ ফর্মের তথ্য সংরক্ষণ করে না। ফর্মটি আপনার email application-এ একটি draft তৈরি করে।":"No. This static website does not store form submissions on a backend. The form creates a draft in your email application.",
+ "কীভাবে যোগাযোগ করব?":"How can I get in touch?",
+ "getmoddeviceofficial@gmail.com ঠিকানায় ইমেইল করুন অথবা নিচের যোগাযোগ অংশের Telegram ও GitHub লিংক ব্যবহার করুন।":"Email getmoddeviceofficial@gmail.com or use the Telegram and GitHub links in the contact section.",
+ "আপনার পরবর্তী আইডিয়াটি তৈরি করি?":"Let's Build Your Next Idea","Android, AI অথবা ডিজিটাল সফটওয়্যার নিয়ে কথা বলতে যোগাযোগ করুন।":"Get in touch to discuss Android, AI or digital software projects.",
+ "GETMODDEVICE-কে লিখুন ↗":"Write to GETMODDEVICE ↗","যোগাযোগ করুন":"Contact Us","প্রজেক্ট, সহযোগিতা অথবা সাধারণ প্রশ্নের জন্য সরাসরি লিখুন।":"Contact us about projects, collaboration or general questions.",
+ "আপনার নাম":"Your Name","ইমেইল":"Email","বিষয়":"Subject","আপনার বার্তা":"Your Message","ইমেইল প্রস্তুত করুন ↗":"Prepare Email ↗",
+ "এই ফর্ম আপনার email application-এ বার্তাটি প্রস্তুত করবে। ওয়েবসাইটে তথ্য পাঠানো বা সংরক্ষণ করা হয় না।":"This form prepares a message in your email application. No information is sent to or stored by this website.",
+ "যিনি তৈরি করছেন":"The Creator","GETMODDEVICE-এর পেছনের নির্মাতা ও ডেভেলপার":"The developer behind GETMODDEVICE","ইমেইল ↗":"Email ↗",
+ "বাস্তব প্রয়োজনের জন্য Android অ্যাপ, AI-সহায়ক অভিজ্ঞতা ও ব্যবহারযোগ্য ডিজিটাল টুল তৈরি করি।":"We build Android apps, AI-assisted experiences and useful digital tools for real-world needs.",
+ "নেভিগেশন":"Navigation","সব প্রজেক্ট দেখুন":"View All Projects","সরাসরি যোগাযোগ":"Contact","প্রাইভেসি ও সাইট তথ্য":"Privacy & Site Information",
+ "GETMODDEVICE. সর্বস্বত্ব সংরক্ষিত।":"GETMODDEVICE. All rights reserved.","GETMODDEVICE সহায়তা":"GETMODDEVICE Support",
+ "আপনার প্রয়োজন অনুযায়ী যোগাযোগের মাধ্যম বেছে নিন।":"Choose the contact method that works for you.",
+ "ইমেইল পাঠান ↗":"Send Email ↗","GitHub প্রজেক্ট দেখুন ↗":"Explore GitHub Projects ↗","Telegram-এ যোগাযোগ ↗":"Contact on Telegram ↗",
+ "এই ওয়েবসাইটটি GitHub Pages-এ হোস্ট করা একটি static portfolio। এখানে কোনো account sign-in, payment, subscription বা server-side contact database নেই। যোগাযোগ ফর্মটি আপনার ডিভাইসের email application খুলে একটি message draft তৈরি করে। বহিরাগত GitHub, Telegram, YouTube ও Google Fonts ব্যবহারের ক্ষেত্রে সংশ্লিষ্ট সেবার নিজস্ব নীতি প্রযোজ্য।":"This website is a static portfolio hosted on GitHub Pages. It has no account sign-in, payments, subscriptions or server-side contact database. The contact form opens your email application and creates a message draft. The policies of GitHub, Telegram, YouTube and Google Fonts apply when using those external services.",
+ "বুঝেছি":"Got it"
+ };
+ const attrs={
+  "আপনার ইমেইল ঠিকানা":"Your email address","ইমেইল ঠিকানা":"Email address","আপনার নাম":"Your name",
+  "ইমেইল":"Email","বিষয়":"Subject","আপনার বার্তা":"Your message","প্রজেক্ট খুঁজুন...":"Search projects...",
+  "প্রজেক্ট খুঁজুন":"Search projects","মেনু খুলুন":"Open menu","মেনু বন্ধ করুন":"Close menu",
+  "দ্রুত যোগাযোগের তথ্য":"Quick contact information","বন্ধ করুন":"Close"
+ };
+ let current='bn';
+ function apply(lang){
+  current=lang;document.documentElement.lang=lang;
+  document.querySelectorAll('[data-site-lang]').forEach(btn=>{const on=btn.dataset.siteLang===lang;btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));});
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+   if(!n.__gmdBase)n.__gmdBase=n.nodeValue;
+   const base=n.__gmdBase,trim=base.trim();
+   if(!trim)return;
+   const translated=translations[trim];
+   if(lang==='en'&&translated)n.nodeValue=base.replace(trim,translated);
+   else n.nodeValue=base;
+  });
+  document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{
+   if(!el.dataset.gmdBasePlaceholder)el.dataset.gmdBasePlaceholder=el.placeholder;
+   const base=el.dataset.gmdBasePlaceholder;el.placeholder=lang==='en'?(attrs[base]||base):base;
+  });
+  document.querySelectorAll('[aria-label]').forEach(el=>{
+   if(!el.dataset.gmdBaseAria)el.dataset.gmdBaseAria=el.getAttribute('aria-label');
+   const base=el.dataset.gmdBaseAria;el.setAttribute('aria-label',lang==='en'?(attrs[base]||base):base);
+  });
+  try{localStorage.setItem('getmoddevice-language',lang)}catch(e){}
+ }
+ document.addEventListener('click',e=>{const btn=e.target.closest('[data-site-lang]');if(btn)apply(btn.dataset.siteLang)});
+ const saved=(()=>{try{return localStorage.getItem('getmoddevice-language')}catch(e){return null}})();
+ apply(saved==='en'?'en':'bn');
+})();
+</script></body>
 </html>
