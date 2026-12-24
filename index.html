@@ -71,7 +71,33 @@ html[data-theme=dark] .empty{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.switch-track,.switch-thumb{transition:none!important}}
 
  .product-notice{display:inline-block;color:var(--muted);font-size:.86rem;font-weight:700}.project-unavailable{color:var(--muted)!important;cursor:default} 
- .site-language{display:inline-flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06)}.site-language button{border:0;border-radius:999px;padding:7px 10px;background:transparent;color:inherit;font:600 .78rem system-ui,sans-serif;cursor:pointer}.site-language button.active{background:#2563eb;color:#fff}.site-language button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}@media(max-width:560px){.site-language button{padding:6px 8px}}</style>
+ .site-language{display:inline-flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06)}.site-language button{border:0;border-radius:999px;padding:7px 10px;background:transparent;color:inherit;font:600 .78rem system-ui,sans-serif;cursor:pointer}.site-language button.active{background:#2563eb;color:#fff}.site-language button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}@media(max-width:560px){.site-language button{padding:6px 8px}}
+/* Project directory readability and responsive controls */
+.catalog .project-card{background:#fff!important;color:#0b1221!important;border:1px solid #dce5f1!important}
+.catalog .project-card h3{color:#0b1221!important;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.catalog .project-card p{color:#465875!important;line-height:1.75}
+.catalog .project-card .more{color:#0759c7!important}
+.catalog .project-card .project-unavailable{color:#465875!important}
+.catalog .project-tags span{background:#edf2f8!important;color:#34445d!important;border:1px solid #dbe4ef}
+.catalog .project-status{color:#075d50!important;background:#dcf7ed!important}
+.catalog .catalog-tools .search{background:#fff!important;color:#17243a!important;border:1px solid #c7d3e3!important}
+.catalog .catalog-tools .search::placeholder{color:#60718a!important;opacity:1}
+.catalog .catalog-tools .filter{background:#fff!important;color:#34445d!important;border:1px solid #c7d3e3!important}
+.catalog .catalog-tools .filter[aria-pressed=true]{background:#145fe5!important;color:#fff!important;border-color:#145fe5!important}
+html[data-theme=dark] .catalog .project-card{background:#101a2d!important;color:#e8eefb!important;border-color:#30415c!important}
+html[data-theme=dark] .catalog .project-card h3{color:#f3f7ff!important}
+html[data-theme=dark] .catalog .project-card p,html[data-theme=dark] .catalog .project-card .project-unavailable{color:#c0cce0!important}
+html[data-theme=dark] .catalog .project-card .more{color:#8ec5ff!important}
+html[data-theme=dark] .catalog .project-tags span{background:#22314a!important;color:#e0eafa!important;border-color:#3a4b66!important}
+html[data-theme=dark] .catalog .project-status{background:#123b3a!important;color:#aaf5dc!important}
+html[data-theme=dark] .catalog .catalog-tools .search{background:#101a2d!important;color:#f3f7ff!important;border-color:#40516c!important}
+html[data-theme=dark] .catalog .catalog-tools .search::placeholder{color:#bdcbe0!important}
+html[data-theme=dark] .catalog .catalog-tools .filter{background:#101a2d!important;color:#e0eafa!important;border-color:#40516c!important}
+html[data-theme=dark] .catalog .catalog-tools .filter[aria-pressed=true]{background:#145fe5!important;color:#fff!important}
+.catalog .project-card h3,.catalog .project-card p,.catalog .project-card .more{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:640px){.catalog .project-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px}.catalog .project-card{min-width:0;padding:20px}.catalog .catalog-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.catalog .catalog-tools .search{grid-column:1/-1;width:100%;min-width:0}.catalog .catalog-tools .filter{min-width:0;padding:10px 8px;font-size:.85rem}}
+
+</style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>GETMODDEVICE · Android, AI ও ডিজিটাল প্রোডাক্ট স্টুডিও</span><span>প্রজেক্ট নিয়ে কথা বলুন: <a href="mailto:getmoddeviceofficial@gmail.com">ইমেইল করুন ↗</a></span></div></div>
