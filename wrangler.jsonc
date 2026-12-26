@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "getmoddevice-admin",
+  "main": "workers/admin-api/src/index.js",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./admin",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/auth/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "getmoddevice-admin-db",
+      "database_id": "23c1d561-c0e8-45ca-af03-a600d5ca7b6f"
+    }
+  ]
+}

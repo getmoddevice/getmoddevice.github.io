@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070a">
+<title>GETMODDEVICE Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070a;--panel:rgba(15,23,42,.72);--line:rgba(255,255,255,.1);--muted:#94a3b8;--text:#e8f0f7;--green:#00ff9d;--cyan:#00e5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#0b2530 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#111c39 0,transparent 35%),var(--bg);color:var(--text);font:15px "Hind Siliguri",system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 20px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}.mark{width:42px;height:42px;border:1px solid #00e5ff66;border-radius:14px;display:grid;place-items:center;color:var(--green);box-shadow:0 0 28px #00e5ff1a}.sub{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(18px);box-shadow:0 24px 70px #0005}.login{max-width:460px;margin:12vh auto;padding:32px;text-align:center}.login h1{font-size:27px;margin:14px 0 4px}.btn{border:1px solid #00e5ff55;background:linear-gradient(120deg,#00e5ff1c,#00ff9d12);color:var(--text);padding:11px 16px;border-radius:12px;font-weight:600}.btn.primary{background:linear-gradient(120deg,#00b8d4,#00a66a);border:0;color:#00120d}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.side{padding:14px;height:max-content}.nav{width:100%;text-align:left;background:transparent;color:var(--muted);border:0;padding:11px 12px;border-radius:10px;margin:3px 0}.nav[aria-current=true],.nav:hover{background:#00e5ff14;color:var(--text)}.main{padding:22px;min-width:0}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.head h1{margin:0;font-size:25px}.tools{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;font-size:13px}td{font-size:14px}.status{color:var(--green)}.empty{padding:32px;text-align:center;color:var(--muted)}.editor{display:grid;gap:12px;margin-top:18px;padding:18px}.field{display:grid;gap:5px;color:var(--muted);font-size:13px}input,select,textarea{width:100%;background:#080d15;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}textarea{min-height:120px;resize:vertical}.notice{color:var(--muted);font-size:13px;min-height:20px}.hidden{display:none!important}.pill{border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);font-size:12px}@media(max-width:720px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto}.nav{white-space:nowrap;width:auto}.main{padding:16px}.shell{padding:16px}.top{align-items:flex-start}.head{align-items:flex-start;flex-direction:column}.login{margin:8vh 12px;padding:24px}}
+</style>
+</head>
+<body>
+<div id="login" class="panel login">
+<div class="mark" style="margin:auto">G</div><h1>GETMODDEVICE Admin</h1>
+<p class="sub">Secure content management · GitHub sign-in required</p>
+<a class="btn primary" href="/auth/login" style="display:inline-block;text-decoration:none;margin-top:18px">Continue with GitHub</a>
+<p class="notice" id="loginNotice" role="status"></p>
+</div>
+<div id="app" class="shell hidden">
+<header class="top"><div class="brand"><div class="mark">G</div><div>GETMODDEVICE <div class="sub">ADMIN CONSOLE</div></div></div><div class="tools"><span class="pill" id="who"></span><button class="btn" id="logout">Sign out</button></div></header>
+<div class="layout"><nav class="panel side" aria-label="Content collections">
+<button class="nav" data-collection="projects" aria-current="true">Projects</button><button class="nav" data-collection="services">Services</button><button class="nav" data-collection="posts">Posts & updates</button><button class="nav" data-collection="faqs">FAQs</button><button class="nav" data-collection="site_settings">Site settings</button><button class="nav" data-audit="true">Audit log</button>
+</nav><main class="panel main">
+<div class="head"><div><h1 id="heading">Projects</h1><div class="sub" id="summary">Manage published website content</div></div><div class="tools" id="actions"><button class="btn primary" id="add">＋ New record</button><button class="btn" id="refresh">Refresh</button></div></div>
+<div id="table" class="tablewrap"></div><p id="message" class="notice" role="status"></p>
+<form id="editor" class="panel editor hidden">
+<div class="head"><strong id="editorTitle">New record</strong><button type="button" class="btn" id="close">Close</button></div>
+<label class="field">Title<input name="title" maxlength="180" required></label>
+<label class="field">Slug<input name="slug" maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+<label class="field">Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
+<label class="field">Extra data (JSON)<textarea name="data" spellcheck="false">{}</textarea></label>
+<div class="tools"><button class="btn primary" type="submit">Save record</button><button class="btn" type="button" id="cancel">Cancel</button></div>
+</form>
+</main></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);let csrf="",collection="projects",editing=null,auditMode=false;
+const names={projects:"Projects",services:"Services",posts:"Posts & updates",faqs:"FAQs",site_settings:"Site settings"};
+async function api(path,options={}){const headers={...(options.headers||{})};if(options.method&&options.method!=="GET")headers["x-csrf-token"]=csrf;if(options.body)headers["content-type"]="application/json";const r=await fetch(path,{...options,headers,credentials:"same-origin"});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"Request failed");return data}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showMessage(s){$("#message").textContent=s}
+async function boot(){try{const me=await api("/api/me");csrf=me.csrf;$("#who").textContent="@"+me.login;$("#login").classList.add("hidden");$("#app").classList.remove("hidden");await load()}catch(e){if(e.message!=="Authentication required")$("#loginNotice").textContent=e.message}}
+async function load(){auditMode=false;$("#heading").textContent=names[collection];$("#summary").textContent="Manage "+names[collection].toLowerCase();$("#actions").classList.remove("hidden");$("#editor").classList.add("hidden");showMessage("Loading…");try{const data=await api("/api/content?collection="+encodeURIComponent(collection));const rows=data.records||[];$("#table").innerHTML=rows.length?'<table><thead><tr><th>Title</th><th>Slug</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.title)+'</td><td>'+esc(r.slug)+'</td><td>'+esc(r.status)+'</td><td><button class="btn" data-edit="'+esc(r.id)+'">Edit</button> <button class="btn" data-delete="'+esc(r.id)+'">Delete</button></td></tr>').join("")+'</tbody></table>':'<div class="empty">No records yet. Create the first record.</div>';showMessage(rows.length+" record(s)");$("#table").dataset.rows=JSON.stringify(rows)}catch(e){showMessage(e.message)}}
+async function loadAudit(){auditMode=true;$("#heading").textContent="Audit log";$("#summary").textContent="Recent administrator actions";$("#actions").classList.add("hidden");$("#editor").classList.add("hidden");try{const d=await api("/api/audit");$("#table").innerHTML=d.logs.length?'<table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Record</th></tr></thead><tbody>'+d.logs.map(x=>'<tr><td>'+esc(x.created_at)+'</td><td>'+esc(x.actor)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.record_id||"—")+'</td></tr>').join("")+'</tbody></table>':'<div class="empty">No audit events yet.</div>'}catch(e){showMessage(e.message)}}
+function openEditor(row){editing=row||null;const f=$("#editor");f.reset();f.elements.title.value=row?.title||"";f.elements.slug.value=row?.slug||"";f.elements.status.value=row?.status||"draft";try{f.elements.data.value=JSON.stringify(row?JSON.parse(row.data_json||"{}"):{},null,2)}catch{f.elements.data.value="{}"}$("#editorTitle").textContent=row?"Edit record":"New record";f.classList.remove("hidden");f.scrollIntoView({behavior:"smooth",block:"nearest"})}
+document.querySelectorAll("[data-collection]").forEach(b=>b.addEventListener("click",()=>{collection=b.dataset.collection;document.querySelectorAll("[data-collection]").forEach(n=>n.setAttribute("aria-current",String(n===b)));load()}));
+document.querySelector("[data-audit]").addEventListener("click",loadAudit);$("#add").addEventListener("click",()=>openEditor());$("#refresh").addEventListener("click",()=>auditMode?loadAudit():load());$("#close").addEventListener("click",()=>$("#editor").classList.add("hidden"));$("#cancel").addEventListener("click",()=>$("#editor").classList.add("hidden"));
+let pendingDelete=null;$("#table").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]");const del=e.target.closest("[data-delete]");const rows=JSON.parse($("#table").dataset.rows||"[]");if(edit){pendingDelete=null;openEditor(rows.find(r=>r.id===edit.dataset.edit));return}if(del){const id=del.dataset.delete;if(pendingDelete!==id){pendingDelete=id;del.textContent="Confirm delete";showMessage("Click Confirm delete again to permanently remove this record.");return}pendingDelete=null;try{await api("/api/content/"+id,{method:"DELETE"});showMessage("Record deleted.");await load()}catch(err){showMessage(err.message)}}});
+$("#editor").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget;let data;try{data=JSON.parse(f.elements.data.value||"{}");if(!data||Array.isArray(data)||typeof data!=="object")throw Error()}catch{showMessage("Extra data must be a JSON object.");return}const payload={collection,title:f.elements.title.value.trim(),slug:f.elements.slug.value.trim(),status:f.elements.status.value,data};try{await api(editing?"/api/content/"+editing.id:"/api/content",{method:editing?"PUT":"POST",body:JSON.stringify(payload)});$("#editor").classList.add("hidden");showMessage("Saved.");await load()}catch(err){showMessage(err.message)}});
+$("#logout").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"})}finally{location.reload()}});
+boot();
+</script>
+</body></html>

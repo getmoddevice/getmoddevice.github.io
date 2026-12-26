@@ -1,0 +1,39 @@
+name: Admin Worker checks
+
+on:
+  push:
+    branches: [admin-panel-foundation]
+    paths:
+      - "workers/admin-api/**"
+      - "admin/**"
+      - "wrangler.jsonc"
+      - "migrations/**"
+      - ".github/workflows/admin-worker-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "workers/admin-api/**"
+      - "admin/**"
+      - "wrangler.jsonc"
+      - "migrations/**"
+      - ".github/workflows/admin-worker-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check workers/admin-api/src/index.js
+      - name: Check JSONC configuration structure
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const raw=fs.readFileSync('wrangler.jsonc','utf8').replace(/^\s*\/\/.*$/gm,''); JSON.parse(raw);"
+      - name: Check whitespace errors
+        run: git diff --check
